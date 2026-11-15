@@ -260,7 +260,7 @@ button { font: inherit; }
 .screen-item.is-main { width: min(290px, 32cqw); }
 .screen-item figcaption { margin-top: 14px; font-weight: 700; }
 .phone {
-  aspect-ratio: 393 / 852; /* 跟 App 截圖一樣的比例 */
+  aspect-ratio: 1290 / 2313; /* 跟 App 截圖一樣的比例（已去掉狀態列與網址列） */
   padding: 8px;
   border-radius: 36px;
   background: var(--brand-brown);

@@ -73,7 +73,7 @@ const POINTS = [
 const SCREENS = [
   { src: 'images/screens/cross-search.webp', caption: '跨平台尋找遺失物' },
   { src: 'images/screens/home.webp', caption: '首頁', main: true },
-  { src: 'images/screens/match-result.webp', caption: '比對結果' },
+  { src: 'images/screens/report-found.webp', caption: '登錄拾獲物' },
 ];
 
 // App 使用的圖示
@@ -319,7 +319,7 @@ const screensHTML = () => `<div class="screens">${SCREENS.map((sc) => `
   <figure class="screen-item${sc.main ? ' is-main' : ''}">
     <div class="phone">
       ${sc.mock === 'home' ? homeMock()
-        : sc.src ? `<img class="screen" src="${sc.src}" alt="${sc.caption}" width="640" height="1387" decoding="async">`
+        : sc.src ? `<img class="screen" src="${sc.src}" alt="${sc.caption}" width="640" height="1148" decoding="async">`
         : emptyScreen()}
     </div>
     <figcaption>${sc.caption}</figcaption>
