@@ -349,6 +349,22 @@ button { font: inherit; }
 .m-nav .icon { width: 7cqw; height: 7cqw; stroke: none; }
 
 /* 重點功能（文件夾造型，兩欄各五個） */
+/* 重點功能分成三組，編號在整區連續排下去 */
+.point-groups { counter-reset: point; }
+.point-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 44px 0 20px;
+  padding: 6px 20px;
+  border: var(--stroke) solid var(--line);
+  border-radius: 999px;
+  background: var(--brand-bg);
+  font-size: 1.05rem;
+}
+.point-group:first-child { margin-top: 8px; }
+.point-group .icon { width: 22px; height: 22px; }
+
 .points {
   list-style: none;
   margin: 0;
@@ -356,8 +372,8 @@ button { font: inherit; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 34px 28px;
-  counter-reset: point;
 }
+.points > li.is-wide { grid-column: 1 / -1; }
 .points > li { display: flex; }
 /* 文件夾顏色照品牌色票輪流 */
 .points > li:nth-child(3n + 1) .point { --c: var(--f-blue); }

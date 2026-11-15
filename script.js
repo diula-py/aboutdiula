@@ -31,30 +31,41 @@ const APP_HOME = [
 // 首頁「DiuLa! 功能」的重點功能：<em> 包住的字會放大變紅；<wbr> 是可以換行的位置；desc 是選填的一行說明（建議 20 字內）
 // note 是點開後便條上的內容，可以放多段：note: ['第一段', '第二段']（TODO：補上內容）
 const POINTS = [
-  { icon: 'multi', title: '一鍵查詢<em>四大</em><wbr>遺失物平台', desc: '',
+  // ---- 尋找遺失物 ----
+  { group: '尋找遺失物', wide: true, icon: 'multi', title: '一鍵查詢<em>各大</em><wbr>遺失物平台', desc: '',
     note: ['DiuLa! 整合警政署、捷運、高鐵與 Threads 遺失物資訊，一次搜尋多平台，不必再逐一搜網站、打客服。'] },
-  { icon: 'web', title: '免下載<wbr>隨開隨用', desc: '',
-    note: ['除了直接搜尋 DiuLa! 網站，也可透過 PWA 加入主畫面，或從 LINE 官方帳號進入 LIFF，免下載 App，快速查詢與通報。'] },
-  { icon: 'cards', title: '圖文資訊<wbr>快速掌握', desc: '',
-    note: ['將遺失物資訊整理成圖文卡片，物品照片、拾獲地點與時間清楚呈現，快速掌握資訊，找尋更直覺。'],
-    small: '註：遺失物照片依各平台來源顯示。' },
-  { icon: 'ai', title: '<em>AI</em>遺失物<wbr>自動分類', desc: '',
+  { group: '尋找遺失物', icon: 'bell', title: '<em>5</em>日持續追蹤<wbr>與通知', desc: '',
+    note: ['現在沒找到不代表找不回來。設定追蹤後，DiuLa! 會在 5 日內持續比對新進的遺失物，有符合的失物資訊將即時通知你。'] },
+  { group: '尋找遺失物', icon: 'share', title: '匿名代發<wbr>Threads協尋文', desc: '',
+    note: ['不用透過自己的帳號發文，DiuLa! 可將協尋資訊匿名發布至 DiuLa! 官方 Threads，擴大曝光範圍，同時保護個人帳號隱私，I 人也能安心協尋。'] },
+  { group: '尋找遺失物', icon: 'postsearch', title: 'Threads協尋文<wbr>精準搜', desc: '',
+    note: ['從 Threads 協尋貼文中篩選相關資訊，縮小搜尋範圍，快速找到可能的失物線索。'] },
+  { group: '尋找遺失物', icon: 'clock', title: '近<em>2</em>日遺失物<wbr>快速看', desc: '',
+    note: [] },
+
+  // ---- 其他便捷功能 ----
+  { group: '其他便捷功能', icon: 'ai', title: '<em>AI</em>標籤<wbr>自動分類', desc: '',
     note: [
       '上傳失物照片或輸入文字描述後，由 AI 自動辨識並分類物品標籤，減少輸入關鍵字與描述物品的困難。',
       '無論來自哪個平台都用同一套分類，篩選一次就能精準縮小範圍。',
     ] },
-  { icon: 'bell', title: '<em>5</em>日持續追蹤<wbr>與通知', desc: '',
-    note: ['現在沒找到不代表找不回來。設定追蹤後，DiuLa! 會在 5 日內持續比對新進的遺失物，有符合的失物資訊將即時通知你。'] },
-  { icon: 'steps', title: '<em>3</em>步快速<wbr>拾獲通報', desc: '',
-    note: ['撿到東西想物歸原主？只要拍照、選地點、送出，透過三個步驟即可完成拾獲物通報，快速留下失物資訊，增加失主尋回的機會。'] },
-  { icon: 'mask', title: '證件個資<wbr>自動打碼', desc: '',
-    note: ['拾獲證件時，系統自動遮蔽證件中的個人資訊，保留辨識失物所需的線索，同時降低個資外洩風險。'] },
-  { icon: 'share', title: '匿名代發<wbr>Threads 協尋', desc: '',
-    note: ['不用透過自己的帳號發文，DiuLa! 可將協尋資訊匿名發布至 DiuLa! 官方 Threads，擴大曝光範圍，同時保護個人帳號隱私，I 人也能安心協尋。'] },
-  { icon: 'postsearch', title: 'Threads<wbr>協尋文精準搜', desc: '',
-    note: ['從 Threads 協尋貼文中篩選相關資訊，縮小搜尋範圍，快速找到可能的失物線索。'] },
-  { icon: 'mycase', title: '我的案件<wbr>集中管理', desc: '',
+  { group: '其他便捷功能', icon: 'offline', title: '離線也能<wbr>找失物', desc: '',
+    note: [] },
+  { group: '其他便捷功能', icon: 'web', title: '免下載<wbr>隨開隨用', desc: '',
+    note: ['除了直接搜尋 DiuLa! 網站，也可透過 PWA 加入主畫面，或從 LINE 官方帳號進入 LIFF，免下載 App，快速查詢與通報。'] },
+  { group: '其他便捷功能', icon: 'book', title: '使用教學<wbr>輕鬆上手', desc: '',
+    note: [] },
+  { group: '其他便捷功能', icon: 'cards', title: '圖文資訊<wbr>快速掌握', desc: '',
+    note: ['將遺失物資訊整理成圖文卡片，物品照片、拾獲地點與時間清楚呈現，快速掌握資訊，找尋更直覺。'],
+    small: '註：遺失物照片依各平台來源顯示。' },
+  { group: '其他便捷功能', icon: 'mycase', title: '我的案件<wbr>集中管理', desc: '',
     note: ['「我的遺失物」與「我的拾獲物」集中管理曾經登錄的案件，查看目前狀態，也能刪除案件；若曾發布 Threads 協尋文，也可直接刪除貼文。'] },
+
+  // ---- 登錄拾獲物 ----
+  { group: '登錄拾獲物', icon: 'steps', title: '<em>3</em>步快速<wbr>拾獲通報', desc: '',
+    note: ['撿到東西想物歸原主？只要拍照、選地點、送出，透過三個步驟即可完成拾獲物通報，快速留下失物資訊，增加失主尋回的機會。'] },
+  { group: '登錄拾獲物', icon: 'mask', title: '證件個資<wbr>自動打碼', desc: '',
+    note: ['拾獲證件時，系統自動遮蔽證件中的個人資訊，保留辨識失物所需的線索，同時降低個資外洩風險。'] },
 ];
 
 // 功能畫面：mock: 'home' 是用網頁重現的 App 首頁；
@@ -81,6 +92,9 @@ const ICONS = {
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
   idcard: '<rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="currentColor"/><circle cx="8.5" cy="10.5" r="2" fill="#f3f0e1" stroke="none"/><path d="M5.5 16c.6-1.8 5.4-1.8 6 0" stroke="#f3f0e1"/><path d="M14 10h4.5M14 14h3" stroke="#f3f0e1"/>',
   mycase: '<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.2 2"/>',
+  offline: '<path d="M9 18h7.5a4 4 0 0 0 .8-7.9 6 6 0 0 0-8.6-4"/><path d="M6.6 10.4A4 4 0 0 0 7.5 18"/><path d="m4 4 16 16"/>',
+  book: '<path d="M12 7C10.4 5.4 8.4 4.8 5 4.8v12.6c3.4 0 5.4.6 7 2.2 1.6-1.6 3.6-2.2 7-2.2V4.8c-3.4 0-5.4.6-7 2.2z"/><path d="M12 7v12.6"/>',
   item: '<rect x="5" y="4" width="14" height="17" rx="2.5" fill="currentColor"/><rect x="9" y="2.5" width="6" height="3.5" rx="1" fill="currentColor"/><path d="M10 11a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4" stroke="#f3f0e1"/><circle cx="12" cy="17" r=".6" fill="#f3f0e1" stroke="#f3f0e1"/>',
 };
 
@@ -102,7 +116,7 @@ const ROWS = [
     },
   ],
   [
-    { id: 'features', code: '02A', zh: 'DiuLa! 功能', en: '一次看懂<wbr> 10 大重點功能', color: 'blue',
+    { id: 'features', code: '02A', zh: 'DiuLa! 功能', en: '一次看懂<wbr> 13 大重點功能', color: 'blue',
       titleHTML: '<img src="images/logo.png" alt="DiuLa!"><span>功能</span>',
       wide: true,
       note: '尋找遺失物、登錄拾獲物，一個地方搞定。',
@@ -311,15 +325,27 @@ const screensHTML = () => `<div class="screens">${SCREENS.map((sc) => `
     <figcaption>${sc.caption}</figcaption>
   </figure>`).join('')}</div>`;
 
-const pointsHTML = () => `<ol class="points">${POINTS.map((p, i) => `
-  <li>
-    <button class="point" data-point="${i}" aria-haspopup="dialog">
-      <span class="point-text">
-        <span class="point-title">${p.title}</span>
-        ${p.desc ? `<p>${p.desc}</p>` : ''}
-      </span>
-    </button>
-  </li>`).join('')}</ol>`;
+const pointsHTML = () => {
+  // 照 POINTS 的順序分組，編號仍然從 01 連續排下去
+  const groups = [];
+  POINTS.forEach((p, i) => {
+    let g = groups[groups.length - 1];
+    if (!g || g.title !== p.group) { g = { title: p.group, items: [] }; groups.push(g); }
+    g.items.push({ p, i });
+  });
+  return `<div class="point-groups">${groups.map((g) => `
+    <h4 class="point-group">${icon('search')}<span>${g.title}</span></h4>
+    <ol class="points">${g.items.map(({ p, i }) => `
+      <li${p.wide ? ' class="is-wide"' : ''}>
+        <button class="point" data-point="${i}" aria-haspopup="dialog">
+          <span class="point-icon">${icon(p.icon)}</span>
+          <span class="point-text">
+            <span class="point-title">${p.title}</span>
+            ${p.desc ? `<p>${p.desc}</p>` : ''}
+          </span>
+        </button>
+      </li>`).join('')}</ol>`).join('')}</div>`;
+};
 
 
 function extraHTML(f) {
