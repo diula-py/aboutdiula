@@ -334,7 +334,7 @@ const pointsHTML = () => {
     g.items.push({ p, i });
   });
   return `<div class="point-groups">${groups.map((g) => `
-    <h4 class="point-group">${icon('search')}<span>${g.title}</span></h4>
+    <h4 class="point-group">${g.title}</h4>
     <ol class="points">${g.items.map(({ p, i }) => `
       <li${p.wide ? ' class="is-wide"' : ''}>
         <button class="point" data-point="${i}" aria-haspopup="dialog">
