@@ -351,20 +351,41 @@ button { font: inherit; }
 /* 重點功能（文件夾造型，兩欄各五個） */
 /* 重點功能分成三組，編號在整區連續排下去 */
 .point-groups { counter-reset: point; }
-/* 小標題做成便條紙：右下角折角，再帶一點傾斜 */
+/* 小標題做成便條紙：右下角折角、一點傾斜，左上角貼粉色紙膠帶 */
 .point-group {
+  position: relative;
+  isolation: isolate;
   display: inline-block;
-  margin: 44px 0 22px;
+  margin: 48px 0 22px;
   padding: 12px 28px 14px;
+  color: var(--brand-brown);
+  font-size: 1.05rem;
+  transform: rotate(-1.2deg);
+}
+/* 紙張放在偽元素上，折角才不會把紙膠帶和陰影一起裁掉 */
+.point-group::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background:
     linear-gradient(315deg, transparent 50%, #e6c886 50%) right bottom / 18px 18px no-repeat,
     var(--noise),
     var(--brand-yellow);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
   filter: drop-shadow(0 6px 12px rgba(73, 44, 19, 0.2));
-  color: var(--brand-brown);
-  font-size: 1.05rem;
-  transform: rotate(-1.2deg);
+}
+.point-group::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: -16px;
+  width: 74px;
+  height: 22px;
+  background: rgba(238, 170, 165, 0.92);
+  border-left: 2px dashed rgba(255, 255, 255, 0.6);
+  border-right: 2px dashed rgba(255, 255, 255, 0.6);
+  transform: rotate(-12deg);
 }
 .point-group:first-child { margin-top: 8px; }
 
