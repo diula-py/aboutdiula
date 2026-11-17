@@ -72,7 +72,7 @@ const POINTS = [
 // 其他畫面把截圖放進 images/screens/，再填到 src，例如 src: 'images/screens/ai.png'
 const SCREENS = [
   { src: 'images/screens/cross-search.webp', caption: '跨平台尋找遺失物' },
-  { src: 'images/screens/home.webp', caption: '首頁', main: true },
+  { src: 'images/screens/home.webp', caption: '尋找遺失物', main: true },
   { src: 'images/screens/report-found.webp', caption: '登錄拾獲物' },
 ];
 
