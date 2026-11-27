@@ -217,9 +217,25 @@ const paperVars = (f) =>
 
 const PHOTO_ICON = '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 6l1.5-2h4l1.5 2"/></svg>';
 
-// Threads 用官方 logo 圖檔，其他圖示是上面畫的線稿
-const icon = (name) => (name === 'threads'
-  ? `<img class="icon icon-img" src="icon/threads-brands-solid.png" alt="" aria-hidden="true">`
+// 這些圖示用我們自己的圖檔（icon/app/ 由 icon/app/build.py 產生），其餘才用上面畫的線稿
+const PNG_ICONS = {
+  threads: 'icon/threads-brands-solid.png',
+  multi: 'icon/app/cubes.png',
+  bell: 'icon/app/calendar.png',
+  share: 'icon/app/clipboard-question.png',
+  postsearch: 'icon/app/search.png',
+  clock: 'icon/app/clock.png',
+  steps: 'icon/app/edit.png',
+  mask: 'icon/app/idcard.png',
+  ai: 'icon/app/magic.png',
+  web: 'icon/app/globe.png',
+  book: 'icon/app/teach.png',
+  cards: 'icon/app/camera.png',
+  mycase: 'icon/app/folder.png',
+};
+
+const icon = (name) => (PNG_ICONS[name]
+  ? `<img class="icon icon-img" src="${PNG_ICONS[name]}" alt="" aria-hidden="true" width="34" height="34" decoding="async">`
   : `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`);
 
 const tabHTML = (f, kind) => `
