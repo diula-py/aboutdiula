@@ -32,16 +32,17 @@ const APP_HOME = [
 // note 是點開後便條上的內容，可以放多段：note: ['第一段', '第二段']（TODO：補上內容）
 const POINTS = [
   // ---- 尋找遺失物 ----
-  { group: '尋找遺失物', wide: true, icon: 'multi', title: '一鍵查詢<em>各大</em><wbr>遺失物平台', desc: '',
-    note: ['DiuLa! 整合警政署、捷運、高鐵與 Threads 遺失物資訊，一次搜尋多平台，不必再逐一搜網站、打客服。'] },
+  { group: '尋找遺失物', wide: true, icon: 'multi', title: '一鍵查詢<em>各大</em><wbr>遺失物平台', desc: '警政署、北捷、高鐵、DiuLa!',
+    note: ['DiuLa! 整合警政署、捷運、高鐵與 DiuLa! 遺失物資訊，一次搜尋多平台，不必再逐一搜網站、打客服。'] },
   { group: '尋找遺失物', icon: 'bell', title: '<em>5</em>日持續追蹤<wbr>與通知', desc: '',
     note: ['現在沒找到不代表找不回來。設定追蹤後，DiuLa! 會在 5 日內持續比對新進的遺失物，有符合的失物資訊將即時通知你。'] },
-  { group: '尋找遺失物', icon: 'share', title: '匿名代發<wbr>Threads協尋文', desc: '',
-    note: ['不用透過自己的帳號發文，DiuLa! 可將協尋資訊匿名發布至 DiuLa! 官方 Threads，擴大曝光範圍，同時保護個人帳號隱私，I 人也能安心協尋。'] },
+  { group: '尋找遺失物', icon: 'share', title: '匿名代發<wbr>Threads 協尋', desc: 'AI 與人工 2 層審核',
+    note: ['不用透過自己的帳號發文，DiuLa! 可將協尋資訊匿名發布至 DiuLa! 官方 Threads，擴大曝光範圍，同時保護個人帳號隱私，I 人也能安心協尋。'],
+    small: '＊具 AI 與人工 2 層審核。' },
   { group: '尋找遺失物', icon: 'postsearch', title: 'Threads協尋文<wbr>精準搜', desc: '',
     note: ['從 Threads 協尋貼文中篩選相關資訊，縮小搜尋範圍，快速找到可能的失物線索。'] },
   { group: '尋找遺失物', icon: 'clock', title: '近<em>2</em>日遺失物<wbr>快速看', desc: '',
-    note: [] },
+    note: ['透過物品類別篩選，快速瀏覽近 2 日內的拾獲物。'] },
 
   // ---- 登錄拾獲物 ----
   { group: '登錄拾獲物', icon: 'steps', title: '<em>3</em>步快速<wbr>拾獲通報', desc: '',
@@ -56,11 +57,14 @@ const POINTS = [
       '無論來自哪個平台都用同一套分類，篩選一次就能精準縮小範圍。',
     ] },
   { group: '其他便捷功能', icon: 'offline', title: '離線也能<wbr>找失物', desc: '',
-    note: [] },
-  { group: '其他便捷功能', icon: 'web', title: '免下載<wbr>隨開隨用', desc: '',
+    note: [
+      '將 DiuLa! 加入主畫面，在離線狀態下可使用「近 2 日遺失物快速看」、「Threads 尋找遺失物」，系統會顯示上次開啟 DiuLa! 時的資料。',
+      '若在離線時拾獲物品也可以使用「非證件類遺失物登錄」，連上網路後會自動上傳登錄內容。',
+    ] },
+  { group: '其他便捷功能', icon: 'web', title: '免下載<wbr>隨開隨用', desc: 'LINE LIFF、PWA',
     note: ['除了直接搜尋 DiuLa! 網站，也可透過 PWA 加入主畫面，或從 LINE 官方帳號進入 LIFF，免下載 App，快速查詢與通報。'] },
   { group: '其他便捷功能', icon: 'book', title: '使用教學<wbr>輕鬆上手', desc: '',
-    note: [] },
+    note: ['第一次登入就會自動播放使用教學，讓你輕鬆上手！之後忘記如何使用也別擔心，點選問號或到 FAQ 即可重複觀看。'] },
   { group: '其他便捷功能', icon: 'cards', title: '圖文資訊<wbr>快速掌握', desc: '',
     note: ['將遺失物資訊整理成圖文卡片，物品照片、拾獲地點與時間清楚呈現，快速掌握資訊，找尋更直覺。'],
     small: '註：遺失物照片依各平台來源顯示。' },
