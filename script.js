@@ -345,6 +345,9 @@ const screensHTML = () => `<div class="screens">${SCREENS.map((sc) => `
     <figcaption>${sc.caption}</figcaption>
   </figure>`).join('')}</div>`;
 
+// 每一組功能用一個顏色，讓讀的人一眼分得出來是哪一類
+const GROUP_TONE = { 尋找遺失物: 'blue', 登錄拾獲物: 'yellow', 其他便捷功能: 'sage' };
+
 const pointsHTML = () => {
   // 照 POINTS 的順序分組，編號仍然從 01 連續排下去
   const groups = [];
@@ -355,7 +358,7 @@ const pointsHTML = () => {
   });
   return `<div class="point-groups">${groups.map((g) => `
     <h4 class="point-group">${g.title}</h4>
-    <ol class="points">${g.items.map(({ p, i }) => `
+    <ol class="points" data-tone="${GROUP_TONE[g.title] || 'blue'}">${g.items.map(({ p, i }) => `
       <li${p.wide ? ' class="is-wide"' : ''}>
         <button class="point" data-point="${i}" aria-haspopup="dialog">
           <span class="point-icon">${icon(p.icon)}</span>

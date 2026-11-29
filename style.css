@@ -399,10 +399,10 @@ button { font: inherit; }
 }
 .points > li.is-wide { grid-column: 1 / -1; }
 .points > li { display: flex; }
-/* 文件夾顏色照品牌色票輪流 */
-.points > li:nth-child(3n + 1) .point { --c: var(--f-blue); }
-.points > li:nth-child(3n + 2) .point { --c: var(--f-yellow); }
-.points > li:nth-child(3n + 3) .point { --c: var(--f-sage); }
+/* 文件夾顏色照功能分組，同一組同一色 */
+.points[data-tone="blue"] > li .point { --c: var(--f-blue); }
+.points[data-tone="yellow"] > li .point { --c: var(--f-yellow); }
+.points[data-tone="sage"] > li .point { --c: var(--f-sage); }
 .point {
   counter-increment: point;
   position: relative;
