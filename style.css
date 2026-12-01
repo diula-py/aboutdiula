@@ -409,6 +409,7 @@ button { font: inherit; }
   flex: 1;
   display: flex;
   align-items: center;
+  gap: 16px; /* 圖示和標題之間留點距離 */
   min-height: 118px;
   margin-top: 22px; /* 留給上面的文件夾標籤 */
   padding: 26px 28px;
