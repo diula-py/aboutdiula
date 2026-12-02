@@ -238,8 +238,11 @@ const PNG_ICONS = {
   mycase: 'icon/app/folder.png',
 };
 
+// 圖檔改過顏色、內容時把這個號碼加 1，瀏覽器才會重新抓新的圖
+const ICON_V = 2;
+
 const icon = (name) => (PNG_ICONS[name]
-  ? `<img class="icon icon-img" src="${PNG_ICONS[name]}" alt="" aria-hidden="true" width="34" height="34" decoding="async">`
+  ? `<img class="icon icon-img" src="${PNG_ICONS[name]}?v=${ICON_V}" alt="" aria-hidden="true" width="34" height="34" decoding="async">`
   : `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`);
 
 const tabHTML = (f, kind) => `
