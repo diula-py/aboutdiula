@@ -500,6 +500,14 @@ function hideFile() {
   returnFocus?.focus({ preventScroll: true });
 }
 
+// 點上方或頁尾的 logo：關掉正在看的檔案，回到首頁最上面
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('a.logo')) return;
+  e.preventDefault();
+  if (location.hash) location.hash = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
 // 用網址 #file/xxx 記錄目前打開的檔案，瀏覽器的上一頁也能用
 function openFile(id) { location.hash = `file/${id}`; }
 function closeFile() { location.hash = ''; }
