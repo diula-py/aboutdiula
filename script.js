@@ -500,6 +500,25 @@ function hideFile() {
   returnFocus?.focus({ preventScroll: true });
 }
 
+// 螢幕較窄時，上方選單收在三條線裡
+const topbar = document.querySelector('.topbar');
+const navToggle = topbar?.querySelector('.nav-toggle');
+
+function setNav(open) {
+  if (!topbar || !navToggle) return;
+  topbar.dataset.nav = open ? 'open' : 'closed';
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? '關閉選單' : '打開選單');
+}
+
+navToggle?.addEventListener('click', () => setNav(topbar.dataset.nav !== 'open'));
+// 點了選單裡的連結、或點到選單外面，就收起來
+document.addEventListener('click', (e) => {
+  if (topbar?.dataset.nav !== 'open') return;
+  if (e.target.closest('.nav-toggle')) return;
+  if (!e.target.closest('.topbar-links') || e.target.closest('.topbar-links a')) setNav(false);
+});
+
 // 點上方或頁尾的 logo：關掉正在看的檔案，回到首頁最上面
 document.addEventListener('click', (e) => {
   if (!e.target.closest('a.logo')) return;
@@ -535,8 +554,11 @@ dossier.addEventListener('click', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  // 上方選單開著時，Esc 先收選單
+  if (topbar?.dataset.nav === 'open') { setNav(false); navToggle?.focus(); return; }
   // 便條或大圖開著時，Esc 只關那個小視窗
-  if (e.key === 'Escape' && !dossier.hidden && !memo.open && !lightbox.open) closeFile();
+  if (!dossier.hidden && !memo.open && !lightbox.open) closeFile();
 });
 
 /* ----- 組員照片的大圖 ----- */
